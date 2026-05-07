@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Hire Natalie — An Interactive Story</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0F1F3D;
+    --navy2: #162B52;
+    --blue: #1A5CFF;
+    --blue-soft: #3D7BFF;
+    --mint: #00D4A1;
+    --mint-dim: #00A87F;
+    --cream: #F7F4EF;
+    --warm: #EDE8DF;
+    --ink: #0F1F3D;
+    --muted: #6B7A99;
+    --white: #FFFFFF;
+    --gold: #F0B429;
+    --red: #FF4757;
+  }
+
+  html, body {
+    width: 100%; min-height: 100vh;
+    background: var(--navy);
+    font-family: 'Syne', sans-serif;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(26,92,255,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,92,255,0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,161,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,161,0.12);
+    border: 1px solid rgba(0,212,161,0.35);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em;
+    color: var(--mint);
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--mint);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  h1.hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 7vw, 88px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 12px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  h1.hero-title em {
+    font-style: italic;
+    color: var(--mint);
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 19px);
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--mint);
+    color: var(--navy);
+    border: none; border-radius: 999px;
+    padding: 16px 36px;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.7s 0.3s ease both;
+    letter-spacing: 0.01em;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,212,161,0.35); }
+  .cta-btn:active { transform: scale(0.97); }
+
+  .arrow-icon { font-size: 18px; transition: transform 0.2s; }
+  .cta-btn:hover .arrow-icon { transform: translateX(4px); }
+
+  /* ── PIPELINE ── */
+  #pipeline {
+    display: none;
+    padding: 0 24px 80px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .pipeline-header {
+    text-align: center;
+    padding: 60px 0 48px;
+  }
+
+  .pipeline-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 10px;
+  }
+
+  .pipeline-header p {
+    color: rgba(255,255,255,0.45);
+    font-size: 14px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    display: flex; align-items: center;
+    margin-bottom: 56px;
+    gap: 0;
+  }
+
+  .progress-step {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+
+  .progress-step::after {
+    content: '';
+    position: absolute;
+    top: 18px; left: 50%;
+    width: 100%; height: 2px;
+    background: rgba(255,255,255,0.1);
+    z-index: 0;
+  }
+  .progress-step:last-child::after { display: none; }
+  .progress-step.done::after { background: var(--mint); }
+
+  .step-circle {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    position: relative; z-index: 1;
+    transition: all 0.4s;
+    font-family: 'DM Mono', monospace;
+  }
+  .progress-step.active .step-circle {
+    background: var(--blue);
+    border-color: var(--blue-soft);
+    box-shadow: 0 0 20px rgba(26,92,255,0.5);
+  }
+  .progress-step.done .step-circle {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: var(--navy);
+  }
+
+  .step-label {
+    font-size: 10px; font-family: 'DM Mono', monospace;
+    color: rgba(255,255,255,0.3);
+    text-align: center; letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .progress-step.active .step-label,
+  .progress-step.done .step-label { color: rgba(255,255,255,0.7); }
+
+  /* Stage cards */
+  .stage {
+    display: none;
+    animation: fadeUp 0.5s ease both;
+  }
+  .stage.active { display: block; }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  }
+
+  .card-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 16px;
+  }
+
+  .card-tag .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--mint);
+  }
+
+  .card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  .card p {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px; line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  /* Job post mockup */
+  .job-post {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 24px;
+    color: var(--ink);
+    margin-top: 20px;
+  }
+  .job-post .jp-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .job-post h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px; font-weight: 800;
+    color: var(--navy);
+  }
+  .jp-badge {
+    background: var(--navy);
+    color: var(--mint);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+  }
+  .jp-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .jp-tag {
+    background: rgba(15,31,61,0.08);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px; color: var(--navy2);
+    font-family: 'DM Mono', monospace;
+  }
+  .jp-req { font-size: 13px; color: #444; line-height: 1.6; }
+  .jp-req li { margin-left: 18px; margin-bottom: 4px; }
+
+  /* Application mockup */
+  .app-card {
+    background: linear-gradient(135deg, rgba(26,92,255,0.12), rgba(0,212,161,0.06));
+    border: 1px solid rgba(26,92,255,0.3);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 20px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--mint));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 17px; color: var(--navy);
+    flex-shrink: 0;
+    font-family: 'Syne', sans-serif;
+  }
+  .app-info h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .app-info .app-sub { font-size: 12px; color: rgba(255,255,255,0.45); font-family: 'DM Mono', monospace; margin-bottom: 10px; }
+  .app-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .app-tag {
+    font-size: 11px; font-family: 'DM Mono', monospace;
+    padding: 3px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* Match bars */
+  .match-grid { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+
+  .match-row { display: flex; flex-direction: column; gap: 6px; }
+  .match-label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+  .match-label span:first-child { color: rgba(255,255,255,0.8); }
+  .match-label .pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .bar-track {
+    height: 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.07);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 999px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .bar-fill.strong { background: var(--mint); }
+  .bar-fill.good   { background: var(--blue-soft); }
+  .bar-fill.gap    { background: var(--gold); }
+
+  .pct.strong { color: var(--mint); }
+  .pct.good   { color: var(--blue-soft); }
+  .pct.gap    { color: var(--gold); }
+
+  /* Overall score */
+  .score-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(var(--mint) 0deg, var(--mint) 0deg, rgba(255,255,255,0.07) 0deg);
+    display: flex; align-items: center; justify-content: center;
+    margin: 28px auto;
+    position: relative;
+    transition: background 1.5s;
+  }
+  .score-inner {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .score-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px; line-height: 1;
+    color: var(--mint);
+  }
+  .score-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Legend */
+  .legend { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.5); font-family: 'DM Mono', monospace; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* Final verdict */
+  .verdict {
+    background: linear-gradient(135deg, rgba(0,212,161,0.1), rgba(0,212,161,0.04));
+    border: 1px solid rgba(0,212,161,0.3);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 20px;
+  }
+  .verdict-icon { font-size: 48px; margin-bottom: 12px; }
+  .verdict h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px; color: var(--mint);
+    margin-bottom: 10px;
+  }
+  .verdict p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.7; max-width: 480px; margin: 0 auto 20px; }
+  .verdict-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .verdict-chip {
+    background: rgba(0,212,161,0.1);
+    border: 1px solid rgba(0,212,161,0.25);
+    border-radius: 999px; padding: 6px 14px;
+    font-size: 12px; font-family: 'DM Mono', monospace;
+    color: var(--mint);
+  }
+
+  /* Note card */
+  .note-card {
+    background: rgba(240,180,41,0.07);
+    border: 1px solid rgba(240,180,41,0.2);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 16px;
+    font-size: 13px; color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+  }
+  .note-card strong { color: var(--gold); }
+
+  /* Nav buttons */
+  .nav-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 28px; gap: 12px;
+  }
+
+  .btn-back {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px; padding: 12px 24px;
+    color: rgba(255,255,255,0.45);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.7); }
+
+  .btn-next {
+    background: var(--blue);
+    border: none; border-radius: 999px;
+    padding: 14px 32px;
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-next:hover { background: var(--blue-soft); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(26,92,255,0.4); }
+  .btn-next:active { transform: scale(0.97); }
+  .btn-next.mint { background: var(--mint); color: var(--navy); }
+  .btn-next.mint:hover { box-shadow: 0 8px 24px rgba(0,212,161,0.4); }
+
+  .spacer-line {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 32px 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Typing effect */
+  .typing::after {
+    content: '|';
+    animation: blink 0.8s infinite;
+    color: var(--mint);
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* Mobile */
+  @media (max-width: 540px) {
+    .card { padding: 24px 20px; }
+    .progress-step .step-label { display: none; }
+    .nav-row { flex-direction: column-reverse; }
+    .btn-back, .btn-next { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+
+  <div class="badge">
+    <div class="badge-dot"></div>
+    Built with Claude · For [Agency Name] · May 2026
+  </div>
+
+  <h1 class="hero-title">
+    What if hiring<br><em>found you</em>?
+  </h1>
+
+  <p class="hero-sub">
+    This isn't a cover letter. It's an interactive walkthrough of your own hiring process — and why it ends with Natalie Butler.
+  </p>
+
+  <button class="cta-btn" onclick="startPipeline()">
+    Start the story <span class="arrow-icon">→</span>
+  </button>
+</section>
+
+<!-- ── PIPELINE ── -->
+<div id="pipeline">
+  <div class="pipeline-header">
+    <h2>Your hiring journey</h2>
+    <p>Click through each stage — Claude is running the analysis.</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-track" id="progressTrack">
+    <div class="progress-step active" id="ps0">
+      <div class="step-circle">1</div>
+      <div class="step-label">Post</div>
+    </div>
+    <div class="progress-step" id="ps1">
+      <div class="step-circle">2</div>
+      <div class="step-label">Apply</div>
+    </div>
+    <div class="progress-step" id="ps2">
+      <div class="step-circle">3</div>
+      <div class="step-label">Analyse</div>
+    </div>
+    <div class="progress-step" id="ps3">
+      <div class="step-circle">4</div>
+      <div class="step-label">Match</div>
+    </div>
+    <div class="progress-step" id="ps4">
+      <div class="step-circle">✓</div>
+      <div class="step-label">Decide</div>
+    </div>
+  </div>
+
+  <!-- STAGE 1: Job Post -->
+  <div class="stage active" id="stage0">
+    <div class="card">
+      <div class="card-tag"><div class="dot"></div> Stage 01 — Upwork</div>
+      <h3>You post the job.</h3>
+      <p>You need one person who can walk into operational chaos, get context fast, and build systems without hand-holding. So you write the post.</p>
+
+      <div class="job-post">
+        <div class="jp-header">
+          <h4>Startup Operations Manager / EA</h4>
+          <span class="jp-badge">$45–75/hr · Contract</span>
+        </div>
+        <div class="jp-tags">
+          <span class="jp-tag">US-based only</span>
+          <span class="jp-tag">Contractors only</span>
+          <span class="jp-tag">Claude / AI skills</span>
+          <span class="jp-tag">Rippling</span>
+          <span class="jp-tag">Asana</span>
+          <span class="jp-tag">Google Drive</span>
+        </div>
+        <ul class="jp-req">
+          <li>Own Asana boards, Google Drive, Rippling, and Brevo CRM</li>
+          <li>Build process docs, onboarding SOPs, contractor handbook</li>
+          <li>High ownership — you don't need direction once you know the goal</li>
+          <li>Claude / AI power user — you make AI actually useful in ops</li>
+          <li>Startup experience — you've worn many hats and loved it</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <div></div>
+      <button class="btn-next" onclick="goTo(1)">53 proposals arrive → <span>→</span></button>
+    </div>
+  </div>
+
+  <!-- STAGE 2: Application arrives -->
+  <div class="stage" id="stage1">
+    <div class="card">
+      <div class="card-tag"><div class="dot"></div> Stage 02 — Inbox</div>
+      <h3>One stands out.</h3>
+      <p>Most proposals are copy-paste. Generic intros, vague experience, no signal. Then you open one that's different — it comes with an interactive file attached.</p>
+
+      <div class="app-card">
+        <div class="avatar">NB</div>
+        <div class="app-info">
+          <h4>Natalie Butler</h4>
+          <div class="app-sub">Natalie Butler Consulting · Florida, US · Top Rated</div>
+          <div class="app-tags">
+            <span class="app-tag">HR & Ops · 10+ yrs</span>
+            <span class="app-tag">Rippling · ADP · Gusto</span>
+            <span class="app-tag">Asana · ClickUp</span>
+            <span class="app-tag">BBA · HR & Labor Relations</span>
+            <span class="app-tag">300-person org</span>
+            <span class="app-tag">Multi-province payroll</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <strong>Her cover note:</strong> "I built a Claude-powered hiring pipeline and a ready-to-deploy Ops Lead Project Instruction as part of this application. You said you run on Claude — so do I. Let's go."
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo(0)">← Back</button>
+      <button class="btn-next" onclick="goTo(2)">Claude, analyse this → <span>→</span></button>
+    </div>
+  </div>
+
+  <!-- STAGE 3: Analysis -->
+  <div class="stage" id="stage2">
+    <div class="card">
+      <div class="card-tag"><div class="dot"></div> Stage 03 — Claude Analysis</div>
+      <h3>Running the analysis.</h3>
+      <p>You paste the job post and Natalie's profile into Claude. Here's what comes back.</p>
+
+      <div class="spacer-line"></div>
+
+      <div style="font-family:'DM Mono',monospace; font-size:12px; color:rgba(255,255,255,0.35); margin-bottom:18px; letter-spacing:0.05em;">
+        CLAUDE OUTPUT · CANDIDATE ASSESSMENT
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+        <div style="background:rgba(0,212,161,0.07); border:1px solid rgba(0,212,161,0.2); border-radius:12px; padding:16px;">
+          <div style="font-size:11px; font-family:'DM Mono',monospace; color:var(--mint); margin-bottom:8px; letter-spacing:0.08em;">STRENGTHS</div>
+          <ul style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.8; padding-left:16px;">
+            <li>Deep HRIS admin experience — Rippling is a fast ramp</li>
+            <li>Built HR infrastructure from scratch at 300-person org</li>
+            <li>Asana listed; ClickUp too — PM platform fluency is real</li>
+            <li>Policy, SOP, and onboarding doc creation — core need</li>
+            <li>Freelance consulting = startup-mode, high ownership</li>
+          </ul>
+        </div>
+        <div style="background:rgba(240,180,41,0.07); border:1px solid rgba(240,180,41,0.2); border-radius:12px; padding:16px;">
+          <div style="font-size:11px; font-family:'DM Mono',monospace; color:var(--gold); margin-bottom:8px; letter-spacing:0.08em;">WATCH FOR</div>
+          <ul style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.8; padding-left:16px;">
+            <li>Claude / AI not explicitly listed — but she's clearly using it</li>
+            <li>Brevo-specific experience is indirect — CRM logic transfers</li>
+            <li>Resume reads corporate — probe for startup pace comfort</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="font-size:13px; color:rgba(255,255,255,0.55); line-height:1.7; font-style:italic; border-left:2px solid var(--mint); padding-left:14px;">
+        "Standout factor: she didn't just apply — she built something. The interactive attachment demonstrates Claude proficiency better than any answer to 'How do you use AI?' ever could."
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo(1)">← Back</button>
+      <button class="btn-next" onclick="goTo(3); startBars()">See the match rate → <span>→</span></button>
+    </div>
+  </div>
+
+  <!-- STAGE 4: Match rate -->
+  <div class="stage" id="stage3">
+    <div class="card">
+      <div class="card-tag"><div class="dot"></div> Stage 04 — Match Rate</div>
+      <h3>How she stacks up.</h3>
+      <p>Scored against your actual job requirements — not a generic rubric.</p>
+
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--mint)"></div> Strong match</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--blue-soft)"></div> Good match</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> Gap / developing</div>
+      </div>
+
+      <div class="match-grid" id="matchGrid">
+        <!-- filled by JS -->
+      </div>
+
+      <div class="score-circle" id="scoreCircle">
+        <div class="score-inner">
+          <div class="score-num" id="scoreNum">0</div>
+          <div class="score-label">match</div>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <strong>On the Claude gap:</strong> She's using Claude right now — this interactive file you're reading was built with it. The gap isn't experience; it's that it hasn't been on a resume yet. That's about to change.
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo(2)">← Back</button>
+      <button class="btn-next mint" onclick="goTo(4)">Make the call → <span>→</span></button>
+    </div>
+  </div>
+
+  <!-- STAGE 5: Decision -->
+  <div class="stage" id="stage4">
+    <div class="card">
+      <div class="card-tag"><div class="dot"></div> Stage 05 — Decision</div>
+      <h3>The recommendation.</h3>
+      <p>Claude's final output, based on the full analysis.</p>
+
+      <div class="verdict">
+        <div class="verdict-icon">✦</div>
+        <h3>Hire Natalie.</h3>
+        <p>
+          Strong HRIS and ops foundation, proven process-builder, high ownership mindset, and demonstrated Claude proficiency in the application itself. She'll ramp fast, build systems that last, and won't need her hand held.
+        </p>
+        <div style="font-family:'DM Mono',monospace; font-size:11px; color:rgba(0,212,161,0.6); margin-bottom:20px; letter-spacing:0.05em;">
+          CONFIDENCE: HIGH &nbsp;·&nbsp; RATE: $55–65/hr &nbsp;·&nbsp; START: ASAP
+        </div>
+        <div class="verdict-chips">
+          <span class="verdict-chip">✓ HRIS admin ready</span>
+          <span class="verdict-chip">✓ Asana & Drive fluent</span>
+          <span class="verdict-chip">✓ SOPs from scratch</span>
+          <span class="verdict-chip">✓ Claude power user</span>
+          <span class="verdict-chip">✓ US-based contractor</span>
+          <span class="verdict-chip">✓ Startup-mode mindset</span>
+        </div>
+      </div>
+
+      <div class="spacer-line"></div>
+
+      <div style="text-align:center;">
+        <p style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:16px; font-family:'DM Mono',monospace;">
+          Ready to skip to the good part?
+        </p>
+        <a href="https://www.upwork.com" style="text-decoration:none;">
+          <button class="btn-next mint" style="margin:0 auto; font-size:15px; padding:16px 36px;">
+            Let's work together →
+          </button>
+        </a>
+      </div>
+
+      <div class="note-card" style="margin-top:24px;">
+        <strong>P.S.</strong> This file was built entirely using Claude — the design, the copy, the logic, the match scoring. If this is how Natalie applies, imagine what she builds once she's on the team.
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo(3)">← Back</button>
+      <div style="font-size:12px; font-family:'DM Mono',monospace; color:rgba(255,255,255,0.25);">natalie@nataliebutlerconsulting.com</div>
+    </div>
+  </div>
+
+</div><!-- /pipeline -->
+
+<script>
+  const MATCHES = [
+    { label: "HRIS admin (Rippling / ADP / Gusto)", pct: 95, cls: "strong" },
+    { label: "Process documentation & SOPs", pct: 95, cls: "strong" },
+    { label: "Asana project management", pct: 90, cls: "strong" },
+    { label: "Google Drive architecture", pct: 88, cls: "strong" },
+    { label: "Contractor & employee onboarding", pct: 95, cls: "strong" },
+    { label: "Startup / multi-hat experience", pct: 85, cls: "good" },
+    { label: "CRM cleanup (Brevo)", pct: 72, cls: "good" },
+    { label: "Claude / AI workflow automation", pct: 78, cls: "good" },
+    { label: "Executive & leadership support", pct: 82, cls: "good" },
+    { label: "Candidate ops & hiring systems", pct: 88, cls: "strong" },
+  ];
+
+  let currentStage = -1;
+
+  function startPipeline() {
+    document.getElementById('hero').style.display = 'none';
+    document.getElementById('pipeline').style.display = 'block';
+    window.scrollTo(0, 0);
+    currentStage = 0;
+    updateProgress(0);
+  }
+
+  function goTo(n) {
+    document.querySelectorAll('.stage').forEach((s,i) => s.classList.toggle('active', i === n));
+    currentStage = n;
+    updateProgress(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress(active) {
+    for (let i = 0; i < 5; i++) {
+      const el = document.getElementById('ps' + i);
+      el.classList.remove('active', 'done');
+      if (i < active) el.classList.add('done');
+      else if (i === active) el.classList.add('active');
+    }
+  }
+
+  function startBars() {
+    const grid = document.getElementById('matchGrid');
+    grid.innerHTML = '';
+    MATCHES.forEach((m, i) => {
+      const row = document.createElement('div');
+      row.className = 'match-row';
+      row.innerHTML = `
+        <div class="match-label">
+          <span>${m.label}</span>
+          <span class="pct ${m.cls}" id="pct${i}">0%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill ${m.cls}" id="bar${i}"></div>
+        </div>`;
+      grid.appendChild(row);
+    });
+
+    setTimeout(() => {
+      MATCHES.forEach((m, i) => {
+        document.getElementById('bar' + i).style.width = m.pct + '%';
+        animateNum('pct' + i, 0, m.pct, 1200, '%');
+      });
+      animateScore();
+    }, 200);
+  }
+
+  function animateNum(id, from, to, dur, suffix) {
+    const el = document.getElementById(id);
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(from + (to - from) * ease) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function animateScore() {
+    const avg = Math.round(MATCHES.reduce((a,m) => a + m.pct, 0) / MATCHES.length);
+    const circle = document.getElementById('scoreCircle');
+    const deg = (avg / 100) * 360;
+
+    let current = 0;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min((now - start) / 1500, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      current = Math.round(avg * ease);
+      const d = (current / 100) * 360;
+      circle.style.background = `conic-gradient(var(--mint) 0deg, var(--mint) ${d}deg, rgba(255,255,255,0.07) ${d}deg)`;
+      document.getElementById('scoreNum').textContent = current + '%';
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+</script>
+</body>
+</html>
